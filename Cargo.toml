@@ -1,0 +1,19 @@
+[package]
+name = "quilt-edge-arch"
+version = "0.1.0"
+edition = "2021"
+description = "The Quilt cellular runtime on the edge — PSRAM ring buffers, pre-dispatch interception, zero-copy DMA"
+license = "MIT"
+
+[features]
+default = ["std"]
+std = []
+no_std = ["heapless", "embedded-hal", "esp-println"]
+
+[dependencies]
+heapless = { version = "0.8", optional = true }
+embedded-hal = { version = "1.0", optional = true }
+esp-println = { version = "0.13", optional = true }
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+postcard = { version = "1.0", optional = true }
