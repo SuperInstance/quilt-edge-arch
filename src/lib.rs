@@ -9,6 +9,31 @@
 //!
 //! The 5 opcodes are the same: BIND, LINK, EFFECT, VIEW, TICK, FORGET.
 //! What changes is the substrate that runs them.
+//!
+//! # Example
+//!
+//! ```
+//! use quilt_edge_arch::{CellGraph, CellId, CellState, Opcode};
+//!
+//! // Build a small cell graph.
+//! let mut graph = CellGraph::new();
+//! graph.add_cell(CellId(1)).unwrap();
+//! graph.add_cell(CellId(2)).unwrap();
+//! assert_eq!(graph.len(), 2);
+//!
+//! // Duplicate insert is rejected.
+//! assert!(graph.add_cell(CellId(1)).is_err());
+//!
+//! // TICK advances alive cells.
+//! graph.tick_all();
+//! let c = graph.cell(CellId(1)).unwrap();
+//! assert_eq!(c.tick, 1);
+//! assert_eq!(c.state, CellState::Alive);
+//!
+//! // The 5+1 opcodes.
+//! assert_eq!(Opcode::Bind.as_str(), "BIND");
+//! assert_eq!(Opcode::Forget.as_str(), "FORGET");
+//! ```
 
 #![cfg_attr(feature = "no_std", no_std)]
 

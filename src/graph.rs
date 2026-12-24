@@ -1,7 +1,7 @@
 //! The cell graph — the topology of cells.
 
 use heapless::Vec;
-use crate::cell::{Cell, CellId, CellState};
+use crate::cell::{Cell, CellId};
 
 pub const MAX_CELLS: usize = 1024;
 

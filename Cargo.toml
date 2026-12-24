@@ -4,14 +4,23 @@ version = "0.1.0"
 edition = "2021"
 description = "The Quilt cellular runtime on the edge — PSRAM ring buffers, pre-dispatch interception, zero-copy DMA"
 license = "MIT"
+authors = ["SuperInstance"]
+repository = "https://github.com/SuperInstance/quilt-edge-arch"
+documentation = "https://docs.rs/quilt-edge-arch"
+readme = "README.md"
+keywords = ["quilt", "edge", "cellular", "embedded", "no-std"]
+categories = ["embedded", "data-structures"]
 
 [features]
 default = ["std"]
 std = []
-no_std = ["heapless", "embedded-hal", "esp-println"]
+no_std = ["embedded-hal", "esp-println"]
+psram = []
+pre_dispatch = []
+dma = []
 
 [dependencies]
-heapless = { version = "0.8", optional = true }
+heapless = "0.8"
 embedded-hal = { version = "1.0", optional = true }
 esp-println = { version = "0.13", optional = true }
 serde = { version = "1.0", features = ["derive"], optional = true }
