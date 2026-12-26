@@ -24,7 +24,11 @@ pub struct Cell {
 
 impl Cell {
     pub const fn new(id: CellId) -> Self {
-        Self { id, state: CellState::Alive, tick: 0 }
+        Self {
+            id,
+            state: CellState::Alive,
+            tick: 0,
+        }
     }
 
     pub fn advance_tick(&mut self) {

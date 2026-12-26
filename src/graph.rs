@@ -1,13 +1,19 @@
 //! The cell graph — the topology of cells.
 
-use heapless::Vec;
 use crate::cell::{Cell, CellId};
+use heapless::Vec;
 
 pub const MAX_CELLS: usize = 1024;
 
 #[derive(Debug)]
 pub struct CellGraph {
     cells: Vec<Cell, MAX_CELLS>,
+}
+
+impl Default for CellGraph {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl CellGraph {

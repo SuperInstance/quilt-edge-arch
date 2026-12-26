@@ -40,9 +40,9 @@
 #[cfg(feature = "no_std")]
 extern crate alloc;
 
-pub mod opcode;
 pub mod cell;
 pub mod graph;
+pub mod opcode;
 
 #[cfg(feature = "psram")]
 pub mod psram;
@@ -53,6 +53,6 @@ pub mod pre_dispatch;
 #[cfg(feature = "dma")]
 pub mod dma;
 
-pub use opcode::{Opcode, OpCode};
 pub use cell::{Cell, CellId, CellState};
 pub use graph::CellGraph;
+pub use opcode::{OpCode, Opcode};
