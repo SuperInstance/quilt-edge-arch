@@ -49,15 +49,22 @@ impl PsramRing {
             return None;
         }
         let byte = unsafe { (*self.buf.get())[tail] };
-        self.tail.store((tail + 1) % PSRAM_RING_SIZE, Ordering::Release);
+        self.tail
+            .store((tail + 1) % PSRAM_RING_SIZE, Ordering::Release);
         Some(byte)
     }
 
     pub fn len(&self) -> usize {
         let head = self.head.load(Ordering::Relaxed);
         let tail = self.tail.load(Ordering::Relaxed);
-        if head >= tail { head - tail } else { PSRAM_RING_SIZE - tail + head }
+        if head >= tail {
+            head - tail
+        } else {
+            PSRAM_RING_SIZE - tail + head
+        }
     }
 
-    pub fn is_empty(&self) -> bool { self.len() == 0 }
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
 }
